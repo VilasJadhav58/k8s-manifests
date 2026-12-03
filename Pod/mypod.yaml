@@ -5,6 +5,6 @@ metadata :
 spec :
   containers :
     - name : nginx-container
-      image : nginx:latest
+      image : mayurpandit25/ecommerce-cartify:v2.0
       ports :
        - containerPort : 80
