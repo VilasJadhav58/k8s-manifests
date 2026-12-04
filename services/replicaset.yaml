@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: cartify-rs
+  namespace: dev
+  labels:
+    app: cartify
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cartify
+  template:
+    metadata:
+      labels:
+        app: cartify
+    spec:
+      containers:
+        - name: cartify-container
+          image: mayurpandit25/ecommerce-cartify:v2.0
+          ports:
+            - containerPort: 80
